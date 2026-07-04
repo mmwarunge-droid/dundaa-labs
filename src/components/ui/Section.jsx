@@ -1,29 +1,39 @@
-export default function Section({ id, eyebrow, title, subtitle, children }) {
+import { motion as Motion } from "framer-motion";
+
+export default function Section({ id, eyebrow, title, subtitle, children, dark = false, className = "" }) {
   return (
-    <section id={id} className="relative py-20 sm:py-24">
-      <div className="mx-auto w-full max-w-6xl px-5">
+    <section id={id} className={`relative scroll-mt-24 py-20 sm:py-24 lg:py-28 ${className}`}>
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8">
         {(eyebrow || title || subtitle) && (
-          <div className="mb-10 sm:mb-12">
+          <Motion.div
+            className="mb-10 max-w-3xl sm:mb-14"
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.35 }}
+            transition={{ duration: 0.55 }}
+          >
             {eyebrow && (
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs tracking-wide text-white/70">
-                <span className="h-1.5 w-1.5 rounded-full bg-dundaa-gold shadow-glow" />
+              <div className={dark ? "brand-eyebrow border-white/10 bg-white/10 text-white" : "brand-eyebrow"}>
+                <span className="brand-dot" />
                 {eyebrow}
               </div>
             )}
             {title && (
-              <h2 className="mt-4 text-3xl sm:text-4xl font-semibold leading-tight">
-                <span className="text-white">{title.split("—")[0]}</span>
-                {title.includes("—") && (
-                  <span className="text-dundaa-gold"> — {title.split("—")[1]}</span>
-                )}
+              <h2
+                className={
+                  "mt-5 text-balance text-3xl font-semibold tracking-[-0.04em] sm:text-5xl " +
+                  (dark ? "text-white" : "text-dundaa-navy")
+                }
+              >
+                {title}
               </h2>
             )}
             {subtitle && (
-              <p className="mt-3 max-w-3xl text-white/70 leading-relaxed">
+              <p className={"mt-4 text-base leading-8 sm:text-lg " + (dark ? "text-white/[0.72]" : "text-dundaa-muted")}>
                 {subtitle}
               </p>
             )}
-          </div>
+          </Motion.div>
         )}
         {children}
       </div>

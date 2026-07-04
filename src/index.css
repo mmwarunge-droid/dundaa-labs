@@ -2,131 +2,71 @@
 @tailwind components;
 @tailwind utilities;
 
-/* =========================
-   Dundaa Labs — Premium Theme
-   (Black + Gold, Airline-style polish)
-   ========================= */
-
 :root {
-  color-scheme: dark;
-
-  /* Core palette */
-  --dl-black: #070707;
-  --dl-ink: #0f0f10;
-  --dl-gold: #d4af37;
-  --dl-gold-soft: #e6c45d;
-
-  /* Surface and border */
-  --dl-surface: rgba(255, 255, 255, 0.06);
-  --dl-surface-2: rgba(255, 255, 255, 0.045);
-  --dl-border: rgba(255, 255, 255, 0.10);
-
-  /* Glow */
-  --dl-glow: rgba(212, 175, 55, 0.20);
-  --dl-glow-strong: rgba(212, 175, 55, 0.35);
+  color-scheme: light;
+  --brand-navy: #13284b;
+  --brand-navy-2: #0b1833;
+  --brand-coral: #ff5a4e;
+  --brand-teal: #11b7b8;
+  --brand-magenta: #ff2f6d;
+  --brand-burgundy: #a3263a;
+  --brand-bg: #f8fafc;
+  --brand-surface: #ffffff;
+  --brand-muted: #6b7280;
+  --brand-border: rgba(19, 40, 75, 0.10);
 }
 
 html,
 body,
 #root {
-  height: 100%;
-  background: var(--dl-black);
+  min-height: 100%;
+  background: var(--brand-bg);
 }
 
-/* Typography + rendering polish */
 body {
   margin: 0;
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Inter,
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--brand-navy);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Selection */
-::selection {
-  background: rgba(212, 175, 55, 0.22);
-  color: #fff;
-}
-
-/* Smooth scroll for anchor nav */
 html {
   scroll-behavior: smooth;
 }
 
-/* Modern scrollbars */
+::selection {
+  background: rgba(255, 90, 78, 0.18);
+  color: var(--brand-navy);
+}
+
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(212, 175, 55, 0.35) rgba(255, 255, 255, 0.06);
+  scrollbar-color: rgba(19, 40, 75, 0.24) rgba(19, 40, 75, 0.06);
 }
+
 *::-webkit-scrollbar {
   width: 10px;
   height: 10px;
 }
+
 *::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(19, 40, 75, 0.06);
 }
+
 *::-webkit-scrollbar-thumb {
-  background: rgba(212, 175, 55, 0.28);
-  border: 2px solid rgba(255, 255, 255, 0.05);
+  background: rgba(19, 40, 75, 0.28);
+  border: 2px solid rgba(248, 250, 252, 0.92);
   border-radius: 999px;
 }
-*::-webkit-scrollbar-thumb:hover {
-  background: rgba(212, 175, 55, 0.40);
-}
 
-/* =========================
-   Background “luxury layers”
-   ========================= */
-#root {
-  position: relative;
-}
-
-/* Subtle premium gradient wash + vignette */
-#root::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-
-  background:
-    radial-gradient(900px 520px at 20% 10%, rgba(212, 175, 55, 0.10), transparent 60%),
-    radial-gradient(700px 420px at 85% 20%, rgba(230, 196, 93, 0.08), transparent 60%),
-    radial-gradient(1000px 700px at 50% 100%, rgba(255, 255, 255, 0.04), transparent 65%),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.0), rgba(0, 0, 0, 0.65));
-  opacity: 1;
-}
-
-/* Optional: super subtle “noise” for premium feel */
-#root::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.10;
-  mix-blend-mode: overlay;
-
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='190' height='190' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
-}
-
-/* Ensure your app content stays above background layers */
-#root > * {
-  position: relative;
-  z-index: 1;
-}
-
-/* =========================
-   Tailwind Layers (no conflicts)
-   ========================= */
 @layer base {
-  /* Better focus rings site-wide */
   :focus-visible {
     outline: none;
-    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.28);
-    border-radius: 12px;
+    box-shadow: 0 0 0 4px rgba(17, 183, 184, 0.28);
+    border-radius: 14px;
   }
 
   a {
@@ -135,166 +75,120 @@ html {
 }
 
 @layer components {
-  /* Luxury glass surface */
-  .dl-glass {
-    background: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.065),
-      rgba(255, 255, 255, 0.035)
-    );
-    border: 1px solid rgba(255, 255, 255, 0.10);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+  .brand-eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-dundaa-border bg-white/75 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-dundaa-navy shadow-sm backdrop-blur;
   }
 
-  /* Gold gradient text */
-  .dl-gold-text {
-    background: linear-gradient(90deg, var(--dl-gold), var(--dl-gold-soft));
+  .brand-dot {
+    @apply h-2 w-2 rounded-full bg-dundaa-coral shadow-[0_0_0_5px_rgba(255,90,78,0.12)];
+  }
+
+  .brand-gradient-text {
+    background: linear-gradient(100deg, var(--brand-coral), var(--brand-magenta) 48%, var(--brand-teal));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
-  /* “Sheen” hover effect (use on cards/buttons if you want) */
-  .dl-sheen {
-    position: relative;
-    overflow: hidden;
-  }
-  .dl-sheen::before {
-    content: "";
-    position: absolute;
-    inset: -40%;
-    transform: translateX(-60%) rotate(20deg);
-    background: linear-gradient(
-      90deg,
-      transparent 35%,
-      rgba(212, 175, 55, 0.12) 50%,
-      transparent 65%
-    );
-    opacity: 0;
-    transition: opacity 350ms ease, transform 650ms ease;
-    pointer-events: none;
-  }
-  .dl-sheen:hover::before {
-    opacity: 1;
-    transform: translateX(60%) rotate(20deg);
+  .brand-card {
+    @apply relative overflow-hidden rounded-[1.5rem] border border-dundaa-border bg-white/[0.85] shadow-brand backdrop-blur-xl;
   }
 
-  /* Premium button treatment (optional class) */
-  .dl-btn-gold {
-    background: linear-gradient(135deg, var(--dl-gold), var(--dl-gold-soft));
-    color: var(--dl-black);
-    border: 1px solid rgba(0, 0, 0, 0.2);
-    box-shadow: 0 0 28px rgba(212, 175, 55, 0.22);
-    transition: transform 180ms ease, box-shadow 250ms ease, filter 250ms ease;
+  .brand-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0.82), rgba(255,255,255,0) 45%),
+      radial-gradient(circle at 10% 0%, rgba(255,90,78,0.10), transparent 34%),
+      radial-gradient(circle at 95% 8%, rgba(17,183,184,0.10), transparent 34%);
+    opacity: 0.78;
   }
-  .dl-btn-gold:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 0 38px rgba(212, 175, 55, 0.32);
-    filter: saturate(1.05);
+
+  .brand-card > * {
+    position: relative;
   }
-  .dl-btn-gold:active {
-    transform: translateY(0px) scale(0.99);
+
+  .brand-dark-card {
+    @apply relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-dundaa-navy2 text-white shadow-brandStrong;
+  }
+
+  .brand-dark-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 14% 14%, rgba(255,90,78,0.22), transparent 32%),
+      radial-gradient(circle at 86% 18%, rgba(17,183,184,0.22), transparent 30%),
+      linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0));
+  }
+
+  .brand-dark-card > * {
+    position: relative;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-dundaa-coral px-5 py-3 text-sm font-semibold text-white shadow-coral transition duration-300 hover:-translate-y-0.5 hover:bg-[#ff493d] hover:shadow-brandStrong active:translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-dundaa-border bg-white/75 px-5 py-3 text-sm font-semibold text-dundaa-navy shadow-sm backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-dundaa-teal/35 hover:bg-white hover:shadow-brand active:translate-y-0;
+  }
+
+  .btn-dark-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/[0.08] px-5 py-3 text-sm font-semibold text-white backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.12] active:translate-y-0;
+  }
+
+  .icon-chip {
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-dundaa-border bg-white text-dundaa-coral shadow-sm;
+  }
+
+  .section-mesh {
+    background-image:
+      radial-gradient(circle at 8% 12%, rgba(255,90,78,0.10), transparent 28%),
+      radial-gradient(circle at 94% 18%, rgba(17,183,184,0.11), transparent 28%),
+      radial-gradient(circle at 78% 82%, rgba(255,47,109,0.07), transparent 32%);
   }
 }
 
 @layer utilities {
-  /* In case your Tailwind config bg-grid isn’t working, this guarantees it */
-  .bg-grid {
-    background-image: radial-gradient(circle at 1px 1px, rgba(212, 175, 55, 0.12) 1px, transparent 0);
+  .text-balance {
+    text-wrap: balance;
   }
 
-  /* Premium separator line */
-  .dl-divider {
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba(212, 175, 55, 0.40),
-      transparent
-    );
-    height: 1px;
+  .bg-grid-soft {
+    background-image: var(--tw-gradient-stops), linear-gradient(rgba(19,40,75,0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(19,40,75,0.055) 1px, transparent 1px);
+    background-size: auto, 28px 28px, 28px 28px;
   }
 
-  /* Subtle lift on hover without changing layout */
-  .dl-hover-lift {
-    transition: transform 220ms ease, border-color 220ms ease;
+  .noise-overlay {
+    position: relative;
   }
-  .dl-hover-lift:hover {
-    transform: translateY(-4px);
-    border-color: rgba(212, 175, 55, 0.28);
+
+  .noise-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.08;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.34'/%3E%3C/svg%3E");
   }
 }
 
-/* Respect reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .dl-sheen::before {
-    transition: none;
-  }
-}
-@layer components {
-  /* =========================
-     Package Tier Hover Magic
-     Usage: add "pkg-card pkg-bronze" etc to GlowCard className
-     ========================= */
 
-  .pkg-card {
-    transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
-  }
-
-  /* Bronze */
-  .pkg-bronze:hover {
-    border-color: rgba(205, 127, 50, 0.45) !important;
-    box-shadow: 0 0 0 1px rgba(205, 127, 50, 0.22), 0 0 38px rgba(205, 127, 50, 0.18);
-  }
-  .pkg-bronze:hover .pkg-badge {
-    background: rgba(205, 127, 50, 0.95) !important;
-    color: #070707 !important;
-  }
-
-  /* Silver */
-  .pkg-silver:hover {
-    border-color: rgba(192, 192, 192, 0.45) !important;
-    box-shadow: 0 0 0 1px rgba(192, 192, 192, 0.22), 0 0 38px rgba(192, 192, 192, 0.18);
-  }
-  .pkg-silver:hover .pkg-badge {
-    background: rgba(192, 192, 192, 0.95) !important;
-    color: #070707 !important;
-  }
-
-  /* Gold */
-  .pkg-gold:hover {
-    border-color: rgba(212, 175, 55, 0.55) !important;
-    box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.25), 0 0 46px rgba(212, 175, 55, 0.22);
-  }
-  .pkg-gold:hover .pkg-badge {
-    background: rgba(212, 175, 55, 0.95) !important;
-    color: #070707 !important;
-  }
-
-  /* Platinum */
-  .pkg-platinum:hover {
-    border-color: rgba(229, 228, 226, 0.55) !important; /* platinum tone */
-    box-shadow: 0 0 0 1px rgba(229, 228, 226, 0.22), 0 0 46px rgba(229, 228, 226, 0.18);
-  }
-  .pkg-platinum:hover .pkg-badge {
-    background: rgba(229, 228, 226, 0.95) !important;
-    color: #070707 !important;
-  }
-
-  /* Optional: sheen tint per tier (subtle) */
-  .pkg-bronze.dl-sheen:hover::before {
-    background: linear-gradient(90deg, transparent 35%, rgba(205,127,50,0.14) 50%, transparent 65%);
-  }
-  .pkg-silver.dl-sheen:hover::before {
-    background: linear-gradient(90deg, transparent 35%, rgba(192,192,192,0.14) 50%, transparent 65%);
-  }
-  .pkg-gold.dl-sheen:hover::before {
-    background: linear-gradient(90deg, transparent 35%, rgba(212,175,55,0.14) 50%, transparent 65%);
-  }
-  .pkg-platinum.dl-sheen:hover::before {
-    background: linear-gradient(90deg, transparent 35%, rgba(229,228,226,0.14) 50%, transparent 65%);
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
   }
 }

@@ -11,11 +11,11 @@ import Footer from "./components/Footer.jsx";
 
 export default function App() {
   return (
-    <div className="min-h-screen text-white bg-dundaa-black">
-      <div className="pointer-events-none fixed inset-0 opacity-60 bg-[length:22px_22px] bg-grid" />
-
+    <div className="min-h-screen overflow-hidden bg-dundaa-bg text-dundaa-navy antialiased">
+      <div className="pointer-events-none fixed inset-0 z-0 bg-brandMesh opacity-80" />
+      <div className="pointer-events-none fixed inset-0 z-0 bg-grid opacity-[0.16] [background-size:32px_32px]" />
       <Navbar />
-      <main className="relative">
+      <main className="relative z-10">
         <Hero />
         <About />
         <Impact />
@@ -24,7 +24,6 @@ export default function App() {
         <AddOns />
         <Contact />
       </main>
-
       <WhatsAppCTA />
       <Footer />
     </div>

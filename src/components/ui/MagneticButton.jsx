@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 
 export default function MagneticButton({ children, className = "", ...props }) {
   const ref = useRef(null);
@@ -10,7 +10,7 @@ export default function MagneticButton({ children, className = "", ...props }) {
     const rect = el.getBoundingClientRect();
     const x = e.clientX - (rect.left + rect.width / 2);
     const y = e.clientY - (rect.top + rect.height / 2);
-    el.style.transform = `translate(${x * 0.08}px, ${y * 0.08}px)`;
+    el.style.transform = `translate(${x * 0.06}px, ${y * 0.06}px)`;
   }
 
   function onLeave() {
@@ -20,19 +20,17 @@ export default function MagneticButton({ children, className = "", ...props }) {
   }
 
   return (
-    <motion.button
+    <Motion.button
       ref={ref}
+      type="button"
       onMouseMove={onMove}
       onMouseLeave={onLeave}
       whileTap={{ scale: 0.98 }}
-      className={
-        "relative inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-medium " +
-        "transition-shadow duration-300 shadow-glow hover:shadow-glowStrong " +
-        className
-      }
+      transition={{ type: "spring", stiffness: 300, damping: 20 }}
+      className={"relative inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-semibold transition duration-300 " + className}
       {...props}
     >
       {children}
-    </motion.button>
+    </Motion.button>
   );
 }
