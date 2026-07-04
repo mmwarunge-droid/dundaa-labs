@@ -42,23 +42,38 @@ export default function Contact() {
         return;
       }
 
+      const templateParams = {
+        from_name: form.name.trim(),
+        reply_to: form.email.trim(),
+        company: form.companyName?.trim() || "N/A",
+        message: form.message.trim(),
+        to_email: company.email,
+      };
+
       await emailjs.send(
-        serviceId,
-        templateId,
+        serviceId.trim(),
+        templateId.trim(),
+        templateParams,
         {
-          from_name: form.name,
-          reply_to: form.email,
-          company: form.companyName || "N/A",
-          message: form.message,
-          to_email: company.email,
-        },
-        { publicKey }
+          publicKey: publicKey.trim(),
+        }
       );
 
       setSent(true);
       setForm({ name: "", email: "", companyName: "", message: "" });
-    } catch {
-      setError(`Failed to send. Please try again or contact us directly at ${company.email}.`);
+    } catch (err) {
+      console.error("EmailJS send failed:", {
+        status: err?.status,
+        text: err?.text,
+        message: err?.message,
+        error: err,
+      });
+
+      setError(
+        err?.text ||
+          err?.message ||
+          `Failed to send. Please try again or contact us directly at ${company.email}.`
+      );
     } finally {
       setLoading(false);
     }
