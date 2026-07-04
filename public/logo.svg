@@ -1,27 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="180" viewBox="0 0 720 180">
-  <defs>
-    <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
-      <stop offset="0" stop-color="#D4AF37"></stop>
-      <stop offset="1" stop-color="#E6C45D"></stop>
-    </linearGradient>
-  </defs>
-
-  <rect width="720" height="180" fill="#070707"></rect>
-  <!-- Mark -->
-  <g transform="translate(40 32)">
-    <rect x="0" y="0" width="116" height="116" rx="26" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.10)"></rect>
-    <path d="M30 82V34h18c22 0 38 10 38 28s-16 30-38 30H30z" fill="url(#g)"></path>
-    <path d="M48 48v36h8c14 0 24-6 24-18S70 48 56 48h-8z" fill="#070707" opacity="0.55"></path>
-    <circle cx="92" cy="40" r="6" fill="#D4AF37"></circle>
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="220" viewBox="0 0 740 220" role="img" aria-label="Dundaa Labs">
+  <rect width="740" height="220" fill="none" />
+  <g transform="translate(70 36)">
+    <path d="M0 110V18h60c31 0 55 20 55 46 0 27-24 46-55 46H0Z" fill="#11B7B8" />
+    <path d="M0 110V64L46 18v59c0 18-13 33-30 33H0Z" fill="#FF5A4E" />
+    <path d="M65 20c31 6 50 28 50 54 0 3-.2 6-.7 9L86 72c0-14-10-25-25-27V20h4Z" fill="#FF2F6D" />
+    <path d="M60 110c27 0 49-15 54-38L86 67c-2 12-12 20-26 20H46v23h14Z" fill="#13284B" />
+    <path d="M24 42h36c14 0 26 10 26 24 0 15-12 25-26 25H24V42Z" fill="#FFFFFF" />
+    <path d="M0 110h46V87L0 110Z" fill="#A3263A" opacity="0.92" />
   </g>
-
-  <!-- Wordmark -->
-  <g transform="translate(180 70)">
-    <text x="0" y="0" fill="#ffffff" font-size="44" font-family="Inter, system-ui, Arial" font-weight="700">
-      Dundaa <tspan fill="#D4AF37">Labs</tspan>
-    </text>
-    <text x="2" y="38" fill="rgba(255,255,255,0.65)" font-size="16" font-family="Inter, system-ui, Arial">
-      Websites • Mobile Apps • AI-ready Platforms
-    </text>
-  </g>
+  <text x="220" y="104" fill="#13284B" font-size="58" font-family="Inter, system-ui, Arial, sans-serif" font-weight="700" letter-spacing="-2.5">Dundaa Labs</text>
+  <text x="224" y="146" fill="#6B7280" font-size="18" font-family="Inter, system-ui, Arial, sans-serif" font-weight="500">Digital products • AI systems • Growth infrastructure</text>
 </svg>

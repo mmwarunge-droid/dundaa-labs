@@ -1,5 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-  <rect width="128" height="128" rx="28" fill="#070707"></rect>
-  <path d="M36 92V34h22c26 0 44 12 44 34s-18 24-44 24H36z" fill="#D4AF37"></path>
-  <circle cx="94" cy="40" r="7" fill="#E6C45D"></circle>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Dundaa Labs">
+  <rect width="128" height="128" rx="30" fill="#13284B" />
+  <path d="M34 91V37h35c18 0 32 12 32 27 0 16-14 27-32 27H34Z" fill="#11B7B8" />
+  <path d="M34 91V63l28-26v34c0 11-8 20-18 20H34Z" fill="#FF5A4E" />
+  <path d="M72 38c18 4 29 17 29 32 0 2 0 4-.4 6L84 69c0-8-6-15-15-16V38h3Z" fill="#FF2F6D" />
+  <path d="M69 91c16 0 29-9 32-22L84 66c-1 7-7 12-15 12h-7v13h7Z" fill="#0B1833" />
+  <path d="M48 50h21c8 0 15 6 15 14 0 9-7 15-15 15H48V50Z" fill="#FFFFFF" />
 </svg>
