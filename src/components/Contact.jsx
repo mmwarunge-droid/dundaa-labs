@@ -47,7 +47,7 @@ export default function Contact() {
         reply_to: form.email.trim(),
         company: form.companyName?.trim() || "N/A",
         message: form.message.trim(),
-        to_email: company.email,
+        to_email: "hello@dundaa.com",
       };
 
       await emailjs.send(
