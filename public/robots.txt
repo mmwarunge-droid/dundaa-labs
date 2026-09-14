@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dundaalabs.com/sitemap.xml

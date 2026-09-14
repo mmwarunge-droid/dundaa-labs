@@ -12,13 +12,15 @@ export const company = {
 };
 
 export const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Services", href: "#services" },
+  { label: "Capabilities", href: "#services" },
+  { label: "Approach", href: "#process" },
   { label: "Work", href: "#work" },
-  { label: "Packages", href: "#packages" },
+  { label: "Engagements", href: "#packages" },
   { label: "Contact", href: "#contact" },
 ];
 
-export function whatsappLink(message = "Hi Dundaa Labs, I’d like to discuss a digital project for my business.") {
+export function whatsappLink(
+  message = "Hi Dundaa Labs, I’d like to discuss a digital project for my business.",
+) {
   return `https://wa.me/${company.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }

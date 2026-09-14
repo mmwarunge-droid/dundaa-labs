@@ -2,7 +2,9 @@
 
 Official marketing site for **Dundaa Labs Limited**.
 
-Dundaa Labs builds modern websites, digital products, AI systems, payment-enabled experiences, and growth infrastructure for ambitious businesses.
+Dundaa Labs designs, builds and improves the digital systems businesses need to operate, serve customers and grow.
+
+See [the website audit and implementation notes](docs/website-transformation.md) for positioning decisions, retained functionality and business evidence still needed.
 
 ## Brand direction
 

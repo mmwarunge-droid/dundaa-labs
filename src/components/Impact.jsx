@@ -1,85 +1,155 @@
-import { motion as Motion } from "framer-motion";
-import { BarChart3, Bot, CalendarCheck2, Globe2, PanelsTopLeft, ShoppingCart } from "lucide-react";
+import {
+  Globe2,
+  Smartphone,
+  PanelsTopLeft,
+  Workflow,
+  PlugZap,
+  Bot,
+  ArrowUpRight,
+} from "lucide-react";
 import Section from "./ui/Section.jsx";
-import GlowCard from "./ui/GlowCard.jsx";
-
-const services = [
+const capabilities = [
   {
     icon: Globe2,
-    title: "Web Design & Development",
-    text: "Conversion-focused websites, landing pages, content hubs, and performance-first digital storefronts.",
-    bestFor: "Best for: visibility + leads",
+    title: "Websites & digital experiences",
+    text: "Give customers a clear route from discovery to enquiry, purchase or booking.",
+    tags: ["Business websites", "E-commerce", "Booking"],
+    kind: "web",
+    wide: true,
   },
   {
     icon: PanelsTopLeft,
-    title: "Custom Platforms & Portals",
-    text: "Client portals, dashboards, internal tools, member areas, data flows, and scalable product experiences.",
-    bestFor: "Best for: operations + scale",
+    title: "Business systems",
+    text: "Bring scattered information and daily operations into one purpose-built workspace.",
+    tags: ["Portals", "Dashboards", "Internal tools"],
+    kind: "systems",
+    wide: true,
+  },
+  {
+    icon: Smartphone,
+    title: "Mobile applications",
+    text: "Put the services your customers and field teams need within reach, wherever they work.",
+    tags: ["iOS & Android", "Cross-platform"],
+    kind: "mobile",
+  },
+  {
+    icon: Workflow,
+    title: "Workflow automation",
+    text: "Move requests, approvals and follow-ups forward without repeating the same manual tasks.",
+    tags: ["Approvals", "Notifications"],
+    kind: "automation",
+  },
+  {
+    icon: PlugZap,
+    title: "System integrations",
+    text: "Connect your CRM, payment providers and existing tools so information moves with the work.",
+    tags: ["APIs", "Payment integrations"],
+    kind: "integrations",
   },
   {
     icon: Bot,
-    title: "AI Workflows & Automations",
-    text: "AI assistants, lead routing, content systems, repetitive task automation, and decision-support workflows.",
-    bestFor: "Best for: speed + leverage",
-  },
-  {
-    icon: ShoppingCart,
-    title: "Payment & Monetization Systems",
-    text: "Checkout, booking, subscriptions, ticketing, paid content, and payment-enabled user journeys.",
-    bestFor: "Best for: revenue capture",
-  },
-  {
-    icon: CalendarCheck2,
-    title: "E-commerce, Booking & Ticketing",
-    text: "Practical commerce experiences for businesses that need smoother discovery, order, booking, and confirmation flows.",
-    bestFor: "Best for: transaction-heavy services",
-  },
-  {
-    icon: BarChart3,
-    title: "Product Strategy & Analytics",
-    text: "Positioning, UX architecture, launch planning, analytics setup, and growth loops to make the build measurable.",
-    bestFor: "Best for: smarter decisions",
+    title: "Practical AI features",
+    text: "Help teams search, summarise and triage information, with human review where decisions matter.",
+    tags: ["Knowledge search", "Assisted workflows"],
+    kind: "ai",
   },
 ];
-
+function CapabilityVisual({ kind }) {
+  if (kind === "web")
+    return (
+      <div className="mini-browser" aria-hidden="true">
+        <div className="browser-bar">
+          <span>● ● ●</span>
+          <span>your-business.com</span>
+        </div>
+        <div className="browser-content">
+          <div>
+            <span className="mini-kicker">A BETTER CUSTOMER EXPERIENCE</span>
+            <strong>
+              Open for
+              <br />
+              business.
+            </strong>
+            <span className="mini-button">Explore our services ↗</span>
+          </div>
+          <div className="browser-art">
+            <Globe2 size={72} strokeWidth={0.7} />
+          </div>
+        </div>
+      </div>
+    );
+  if (kind === "systems")
+    return (
+      <div className="mini-dashboard" aria-hidden="true">
+        <div className="dashboard-sidebar">
+          <span />
+          <span />
+          <span />
+          <span />
+        </div>
+        <div className="dashboard-content">
+          <div className="dashboard-title">
+            Operations overview <span>Illustrative</span>
+          </div>
+          <div className="dashboard-stats">
+            <div>
+              Requests<strong>Received</strong>
+            </div>
+            <div>
+              Workflows<strong>Connected</strong>
+            </div>
+            <div>
+              Reporting<strong>In one place</strong>
+            </div>
+          </div>
+          <div className="dashboard-bars">
+            {[35, 58, 42, 70, 56, 88, 74, 96].map((height, i) => (
+              <span key={i} style={{ height: `${height}%` }} />
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  return null;
+}
 export default function Impact() {
   return (
     <Section
       id="services"
-      eyebrow="What we do"
-      title="Capabilities for businesses that need digital systems, not digital decoration."
-      subtitle="Every engagement is shaped around the same goal: build useful infrastructure that helps your business attract demand, convert customers, and operate with less friction."
-      className="section-mesh"
+      eyebrow="01 / WHAT WE BUILD"
+      title="The right systems. For the work ahead."
+      subtitle="Start with the business problem. Bring together the capabilities that solve it."
     >
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {services.map((item, index) => {
-          const Icon = item.icon;
-          return (
-            <Motion.div
-              key={item.title}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.55, delay: index * 0.05 }}
-            >
-              <GlowCard className="group h-full p-6">
-                <div className="flex items-start gap-4">
-                  <div className="icon-chip shrink-0 group-hover:text-dundaa-teal">
-                    <Icon size={21} />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-semibold tracking-[-0.03em] text-dundaa-navy">{item.title}</h3>
-                    <p className="mt-3 leading-7 text-dundaa-muted">{item.text}</p>
-                    <div className="mt-5 inline-flex rounded-full bg-dundaa-teal/10 px-3 py-1 text-xs font-semibold text-dundaa-navy">
-                      {item.bestFor}
-                    </div>
-                  </div>
-                </div>
-              </GlowCard>
-            </Motion.div>
-          );
-        })}
+      <div className="bento-grid">
+        {capabilities.map(({ icon: Icon, ...item }) => (
+          <article
+            className={`capability-card capability-${item.kind} ${item.wide ? "capability-wide" : ""}`}
+            key={item.title}
+          >
+            <div className="capability-top">
+              <span className="capability-icon">
+                <Icon size={23} />
+              </span>
+              <span className="micro-label">
+                {item.wide
+                  ? "CUSTOMER & BUSINESS PLATFORMS"
+                  : "CONNECTED CAPABILITIES"}
+              </span>
+            </div>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+            <CapabilityVisual kind={item.kind} />
+            <div className="capability-tags">
+              {item.tags.map((tag) => (
+                <span key={tag}>{tag}</span>
+              ))}
+            </div>
+          </article>
+        ))}
       </div>
+      <a className="text-link section-link" href="#audience">
+        Find the right starting point <ArrowUpRight size={17} />
+      </a>
     </Section>
   );
 }
